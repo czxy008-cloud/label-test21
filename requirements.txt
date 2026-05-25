@@ -1,0 +1,4 @@
+# 本项目使用Python标准库构建，核心依赖如下:
+# tkinter - Python内置GUI库
+# sqlite3 - Python内置数据库库
+# 无需额外安装第三方包
