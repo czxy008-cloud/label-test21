@@ -28,8 +28,8 @@ class ReminderScheduler:
         while self._running:
             try:
                 self._check_reminders()
-            except Exception:
-                pass
+            except Exception as e:
+                print(f"[ReminderScheduler] check_reminders error: {e}")
             for _ in range(self._check_interval * 10):
                 if not self._running:
                     break
@@ -52,5 +52,5 @@ class ReminderScheduler:
                     self.db.log_reminder(habit["id"], reminder)
                     try:
                         self.reminder_callback(habit)
-                    except Exception:
-                        pass
+                    except Exception as e:
+                        print(f"[ReminderScheduler] callback error: {e}")

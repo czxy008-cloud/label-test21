@@ -143,11 +143,13 @@ class MainWindow(tk.Tk):
 
     def _add_habit(self):
         HabitDialog(self, self.theme_mgr.current(),
-                    on_save=self._save_habit)
+                    on_save=self._save_habit,
+                    all_habits=self.db.get_all_habits())
 
     def _edit_habit(self, habit: Dict[str, Any]):
         HabitDialog(self, self.theme_mgr.current(),
-                    on_save=self._save_habit, habit=habit)
+                    on_save=self._save_habit, habit=habit,
+                    all_habits=self.db.get_all_habits())
 
     def _save_habit(self, data: Dict[str, Any]):
         if data["id"] is None:
@@ -157,6 +159,7 @@ class MainWindow(tk.Tk):
                 reminder_time=data["reminder_time"],
                 reminder_enabled=data["reminder_enabled"],
                 color=data["color"],
+                anchor_habit_id=data.get("anchor_habit_id"),
             )
         else:
             self.db.update_habit(
@@ -166,6 +169,7 @@ class MainWindow(tk.Tk):
                 reminder_time=data["reminder_time"],
                 reminder_enabled=data["reminder_enabled"],
                 color=data["color"],
+                anchor_habit_id=data.get("anchor_habit_id"),
             )
         self.habit_list.refresh()
         self.stats.refresh()

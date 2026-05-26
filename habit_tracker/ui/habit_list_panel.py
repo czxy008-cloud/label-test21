@@ -119,6 +119,13 @@ class HabitListPanel(tk.Frame):
         info_parts = [freq]
         if habit.get("reminder_enabled") and habit.get("reminder_time"):
             info_parts.append(f"⏰ {habit['reminder_time'][:5]}")
+
+        anchor_id = habit.get("anchor_habit_id")
+        if anchor_id:
+            anchor = self.db.get_anchor_habit(habit["id"])
+            if anchor:
+                info_parts.append(f"🔗 {anchor['name']}")
+
         info_text = " · ".join(info_parts)
         info_lbl = tk.Label(info_row, text=info_text,
                             bg=card_bg, fg=self.theme["text_secondary"],

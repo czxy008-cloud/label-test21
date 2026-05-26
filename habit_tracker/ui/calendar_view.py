@@ -309,6 +309,19 @@ class CheckinDialog(tk.Toplevel):
         save_btn.pack(side="right", padx=(0, 8))
 
     def _save(self):
+        completed, anchor_name = self.db.check_anchor_completed(
+            self.habit_id, self.date_str
+        )
+        if not completed:
+            messagebox.showwarning(
+                "需要先完成锚点习惯",
+                f'请先完成 "{anchor_name}" 的打卡后，'
+                f'才能为此习惯打卡。\n\n'
+                f'这是习惯绑定机制，帮助你在完成一个习惯后'
+                f'自然触发下一个习惯。',
+                parent=self
+            )
+            return
         note = self.note_var.get().strip()
         self.db.add_checkin(self.habit_id, self.date_str, note)
         self.on_done()
